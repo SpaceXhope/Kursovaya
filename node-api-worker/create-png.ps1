@@ -3,7 +3,7 @@
 
 Add-Type -AssemblyName System.Drawing
 
-function Create-Icon {
+function New-Icon {
     param(
         [int]$Size,
         [string]$Filename
@@ -45,8 +45,8 @@ function Create-Icon {
 Write-Host "🎨 Создание PNG иконок..." -ForegroundColor Cyan
 Write-Host ""
 
-Create-Icon -Size 192 -Filename "icon-192.png"
-Create-Icon -Size 512 -Filename "icon-512.png"
+New-Icon -Size 192 -Filename "icon-192.png"
+New-Icon -Size 512 -Filename "icon-512.png"
 
 Write-Host ""
 Write-Host "✨ Иконки созданы успешно!" -ForegroundColor Green

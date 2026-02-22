@@ -3,6 +3,7 @@ const path = require('path');
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
+const formidable = require('formidable');
 
 const app = express();
 const server = http.createServer(app);
@@ -25,13 +26,17 @@ io.use((socket, next) => {
         return next(new Error('Требуется аутентификация'));
     }
 
-    const auth = Buffer.from(token, 'base64').toString();
-    const [username, password] = auth.split(':');
+    try {
+        const auth = Buffer.from(token, 'base64').toString();
+        const [username, password] = auth.split(':');
 
-    if (password === authPassword) {
-        next();
-    } else {
-        next(new Error('Неверный пароль'));
+        if (password === authPassword) {
+            next();
+        } else {
+            next(new Error('Неверный пароль'));
+        }
+    } catch (error) {
+        next(new Error('Ошибка аутентификации'));
     }
 });
 
@@ -60,14 +65,23 @@ function authMiddleware(req, res, next) {
         return res.status(401).json({ status: 'ERROR', message: 'Требуется аутентификация' });
     }
 
-    const auth = Buffer.from(authHeader.split(' ')[1], 'base64').toString();
-    const [username, password] = auth.split(':');
+    try {
+        const parts = authHeader.split(' ');
+        if (parts.length !== 2 || parts[0] !== 'Basic') {
+            return res.status(400).json({ status: 'ERROR', message: 'Неверный формат авторизации' });
+        }
 
-    // Принимаем любое имя пользователя, проверяем только пароль
-    if (password === authPassword) {
-        next();
-    } else {
-        res.status(401).json({ status: 'ERROR', message: 'Неверный пароль' });
+        const auth = Buffer.from(parts[1], 'base64').toString();
+        const [username, password] = auth.split(':');
+
+        // Принимаем любое имя пользователя, проверяем только пароль
+        if (password === authPassword) {
+            next();
+        } else {
+            res.status(401).json({ status: 'ERROR', message: 'Неверный пароль' });
+        }
+    } catch (error) {
+        res.status(400).json({ status: 'ERROR', message: 'Ошибка авторизации' });
     }
 }
 

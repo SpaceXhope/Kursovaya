@@ -10,7 +10,7 @@ Write-Host ""
 # Останавливаем Docker контейнер
 Write-Host "[1/2] Остановка Docker контейнера..." -ForegroundColor Yellow
 Set-Location $ScriptDir
-$output = docker compose down 2>&1
+docker compose down 2>&1 | Out-Null
 $dockerExitCode = $LASTEXITCODE
 
 if ($dockerExitCode -eq 0) {
