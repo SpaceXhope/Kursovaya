@@ -13,6 +13,10 @@ const port = 3000;
 // Auth configuration
 const authPassword = process.env.AUTH_PASSWORD || 'changeme';
 
+// Middleware для обработки JSON и URL-encoded данных
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 // Socket.IO Authentication middleware
 io.use((socket, next) => {
     const token = socket.handshake.auth.token;
@@ -163,6 +167,230 @@ app.get('/run/:command/:file', authMiddleware, (req, res) => {
     
     // Перенаправляем пользователя обратно на главную страницу с сообщением
     res.redirect(`/?status=success&cmd=${command}`); 
+});
+
+// -----------------------------------------------------
+// 5. FILE MANAGER API
+// -----------------------------------------------------
+
+// Получить список файлов с информацией
+app.get('/api/files', authMiddleware, (req, res) => {
+    try {
+        const files = fs.readdirSync(sharedDir, { withFileTypes: true });
+        const fileList = [];
+
+        files.forEach(file => {
+            const filePath = path.join(sharedDir, file.name);
+            const stats = fs.statSync(filePath);
+
+            fileList.push({
+                name: file.name,
+                type: file.isDirectory() ? 'folder' : 'file',
+                size: stats.size,
+                modified: stats.mtime,
+                extension: file.isFile() ? path.extname(file.name) : null
+            });
+        });
+
+        res.json({ status: 'SUCCESS', files: fileList });
+    } catch (error) {
+        console.error('[FILE MANAGER ERROR]', error);
+        res.status(500).json({ status: 'ERROR', message: error.message });
+    }
+});
+
+// Загрузить файл
+app.post('/api/files/upload', authMiddleware, (req, res) => {
+    console.log('[UPLOAD] Начало загрузки файла');
+
+    // Используем formidable для обработки multipart/form-data
+    const formidable = require('formidable');
+    const form = new formidable.IncomingForm({
+        uploadDir: sharedDir,
+        keepExtensions: true,
+        maxFileSize: 100 * 1024 * 1024 // 100MB
+    });
+
+    form.parse(req, (err, fields, files) => {
+        if (err) {
+            console.error('[UPLOAD ERROR]', err);
+            res.status(500).json({ status: 'ERROR', message: err.message });
+            return;
+        }
+
+        const uploadedFile = files.file;
+        if (!uploadedFile) {
+            res.status(400).json({ status: 'ERROR', message: 'Файл не загружен' });
+            return;
+        }
+
+        // Переименовываем файл в оригинальное имя
+        const oldPath = uploadedFile.filepath;
+        const newPath = path.join(sharedDir, uploadedFile.originalFilename || uploadedFile.newFilename);
+
+        fs.rename(oldPath, newPath, (renameErr) => {
+            if (renameErr) {
+                console.error('[UPLOAD RENAME ERROR]', renameErr);
+                res.status(500).json({ status: 'ERROR', message: renameErr.message });
+                return;
+            }
+
+            console.log(`[UPLOAD SUCCESS] Файл загружен: ${uploadedFile.originalFilename}`);
+
+            // Отправляем уведомление через WebSocket
+            io.emit('file', {
+                action: 'upload',
+                filename: uploadedFile.originalFilename,
+                status: 'SUCCESS',
+                timestamp: new Date().toISOString()
+            });
+
+            res.json({ status: 'SUCCESS', filename: uploadedFile.originalFilename });
+        });
+    });
+});
+
+// Удалить файл
+app.delete('/api/files/:filename', authMiddleware, (req, res) => {
+    const filename = req.params.filename;
+    const filePath = path.join(sharedDir, filename);
+
+    try {
+        // Проверяем, что путь находится в папке shared (защита от path traversal)
+        const normalizedPath = path.normalize(filePath);
+        const normalizedShared = path.normalize(sharedDir);
+        if (!normalizedPath.startsWith(normalizedShared)) {
+            res.status(403).json({ status: 'ERROR', message: 'Доступ запрещён' });
+            return;
+        }
+
+        if (!fs.existsSync(filePath)) {
+            res.status(404).json({ status: 'ERROR', message: 'Файл не найден' });
+            return;
+        }
+
+        // Удаляем файл или папку
+        const stats = fs.statSync(filePath);
+        if (stats.isDirectory()) {
+            fs.rmSync(filePath, { recursive: true, force: true });
+        } else {
+            fs.unlinkSync(filePath);
+        }
+
+        console.log(`[DELETE] Удалён: ${filename}`);
+
+        // Отправляем уведомление через WebSocket
+        io.emit('file', {
+            action: 'delete',
+            filename: filename,
+            status: 'SUCCESS',
+            timestamp: new Date().toISOString()
+        });
+
+        res.json({ status: 'SUCCESS', message: 'Файл удалён' });
+    } catch (error) {
+        console.error('[DELETE ERROR]', error);
+        res.status(500).json({ status: 'ERROR', message: error.message });
+    }
+});
+
+// Переименовать файл
+app.put('/api/files/:filename', authMiddleware, (req, res) => {
+    const oldFilename = req.params.filename;
+    const newFilename = req.body.newFilename;
+
+    if (!newFilename) {
+        res.status(400).json({ status: 'ERROR', message: 'Новое имя не указано' });
+        return;
+    }
+
+    const oldPath = path.join(sharedDir, oldFilename);
+    const newPath = path.join(sharedDir, newFilename);
+
+    try {
+        // Проверяем путь
+        const normalizedOld = path.normalize(oldPath);
+        const normalizedNew = path.normalize(newPath);
+        const normalizedShared = path.normalize(sharedDir);
+
+        if (!normalizedOld.startsWith(normalizedShared) || !normalizedNew.startsWith(normalizedShared)) {
+            res.status(403).json({ status: 'ERROR', message: 'Доступ запрещён' });
+            return;
+        }
+
+        if (!fs.existsSync(oldPath)) {
+            res.status(404).json({ status: 'ERROR', message: 'Файл не найден' });
+            return;
+        }
+
+        if (fs.existsSync(newPath)) {
+            res.status(409).json({ status: 'ERROR', message: 'Файл с таким именем уже существует' });
+            return;
+        }
+
+        fs.renameSync(oldPath, newPath);
+
+        console.log(`[RENAME] Переименован: ${oldFilename} -> ${newFilename}`);
+
+        // Отправляем уведомление через WebSocket
+        io.emit('file', {
+            action: 'rename',
+            oldFilename: oldFilename,
+            newFilename: newFilename,
+            status: 'SUCCESS',
+            timestamp: new Date().toISOString()
+        });
+
+        res.json({ status: 'SUCCESS', message: 'Файл переименован' });
+    } catch (error) {
+        console.error('[RENAME ERROR]', error);
+        res.status(500).json({ status: 'ERROR', message: error.message });
+    }
+});
+
+// Создать папку
+app.post('/api/files/folder', authMiddleware, (req, res) => {
+    const folderName = req.body.folderName;
+
+    if (!folderName) {
+        res.status(400).json({ status: 'ERROR', message: 'Имя папки не указано' });
+        return;
+    }
+
+    const folderPath = path.join(sharedDir, folderName);
+
+    try {
+        // Проверяем путь
+        const normalizedPath = path.normalize(folderPath);
+        const normalizedShared = path.normalize(sharedDir);
+
+        if (!normalizedPath.startsWith(normalizedShared)) {
+            res.status(403).json({ status: 'ERROR', message: 'Доступ запрещён' });
+            return;
+        }
+
+        if (fs.existsSync(folderPath)) {
+            res.status(409).json({ status: 'ERROR', message: 'Папка уже существует' });
+            return;
+        }
+
+        fs.mkdirSync(folderPath);
+
+        console.log(`[CREATE FOLDER] Создана папка: ${folderName}`);
+
+        // Отправляем уведомление через WebSocket
+        io.emit('file', {
+            action: 'create_folder',
+            folderName: folderName,
+            status: 'SUCCESS',
+            timestamp: new Date().toISOString()
+        });
+
+        res.json({ status: 'SUCCESS', message: 'Папка создана' });
+    } catch (error) {
+        console.error('[CREATE FOLDER ERROR]', error);
+        res.status(500).json({ status: 'ERROR', message: error.message });
+    }
 });
 
 // Запуск HTTP сервера
