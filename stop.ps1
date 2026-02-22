@@ -1,4 +1,4 @@
-# Скрипт остановки системы
+﻿# Скрипт остановки системы
 $ErrorActionPreference = "Continue"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 

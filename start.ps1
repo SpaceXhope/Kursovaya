@@ -1,4 +1,4 @@
-# Скрипт запуска всей системы
+﻿# Скрипт запуска всей системы
 $ErrorActionPreference = "Continue"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
