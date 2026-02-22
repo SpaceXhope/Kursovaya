@@ -1,0 +1,11 @@
+services:
+  api-worker:
+    build: ./node-api-worker
+    ports:
+      - "3000:3000"
+    environment:
+      - SHARED_DIR=/app/shared
+      - AUTH_PASSWORD=${AUTH_PASSWORD:-changeme}
+    volumes:
+      - ./shared:/app/shared
+    restart: unless-stopped

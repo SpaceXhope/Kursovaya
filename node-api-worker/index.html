@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Система Дистанционного Управления</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #f8f9fa;
+            --bg-dark: #212529;
+            --card-light: #ffffff;
+            --card-dark: #2c3034;
+            --text-light: #212529;
+            --text-dark: #f8f9fa;
+            --accent: #0d6efd;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        body.dark-mode {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #dc3545;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.connected {
+            background-color: #28a745;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .log-entry {
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .log-entry.success {
+            border-left-color: #28a745;
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+
+        .log-entry.error {
+            border-left-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+
+        .log-entry.info {
+            border-left-color: #0d6efd;
+            background-color: rgba(13, 110, 253, 0.1);
+        }
+
+        .log-time {
+            color: #6c757d;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        body.dark-mode .log-time {
+            color: #adb5bd;
+        }
+
+        .log-container {
+            max-height: 300px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .log-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .log-container::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+        }
+
+        .log-container::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+
+        .btn-touch {
+            min-height: 48px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .form-control, .form-select {
+            min-height: 48px;
+            font-size: 16px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        body.dark-mode .card {
+            background-color: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-title {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .alert {
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .btn-logout {
+            width: auto;
+            min-height: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 15px;
+            }
+
+            .card {
+                margin-bottom: 16px;
+            }
+
+            .btn-touch {
+                width: 100%;
+            }
+
+            .status-indicator {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body:not(.light-mode) {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Форма входа -->
+    <div id="login-form" class="login-container">
+        <div class="card p-4" style="width: 100%; max-width: 400px;">
+            <div class="text-center mb-4">
+                <i class="bi bi-shield-lock" style="font-size: 48px; color: var(--accent);"></i>
+                <h2 class="mt-3">Контроль Доступа</h2>
+                <p class="text-muted">Введите пароль для продолжения</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); login();">
+                <div class="mb-3">
+                    <label for="password-input" class="form-label fw-semibold">Пароль</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="password-input" placeholder="Введите пароль" required>
+                        <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility()">
+                            <i class="bi bi-eye" id="password-toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-touch w-100">
+                    <i class="bi bi-box-arrow-in-right"></i> Войти
+                </button>
+            </form>
+
+            <div id="login-message" class="alert mt-3" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div id="main-content" style="display: none;">
+        <div class="main-container">
+            <!-- Заголовок -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="header-title mb-1">
+                        <i class="bi bi-display"></i> Дистанционное Управление
+                    </h1>
+                    <p class="text-muted mb-0">Управляйте ПК удалённо</p>
+                </div>
+                <button onclick="logout()" class="btn btn-outline-danger btn-logout">
+                    <i class="bi bi-box-arrow-right"></i> Выйти
+                </button>
+            </div>
+
+            <!-- Индикатор статуса -->
+            <div class="card p-3 mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div id="status-indicator" class="status-indicator" style="background-color: #f8d7da;">
+                        <div class="status-dot" id="status-dot"></div>
+                        <span id="status-text">Отключено</span>
+                    </div>
+                    <div class="text-muted small">
+                        <i class="bi bi-clock"></i> <span id="current-time"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сообщение -->
+            <div id="message" class="alert mb-4" style="display: none;"></div>
+
+            <!-- Форма выполнения команд -->
+            <div class="card p-4 mb-4">
+                <h3 class="section-title">
+                    <i class="bi bi-terminal"></i> Выполнить Команду
+                </h3>
+
+                <form id="commandForm">
+                    <div class="mb-3">
+                        <label for="command-select" class="form-label fw-semibold">1. Выберите действие</label>
+                        <select id="command-select" class="form-select" required disabled>
+                            <option value="">Загрузка команд...</option>
+                            <option value="run_script">🚀 Запустить Python/Скрипт</option>
+                            <option value="word">📘 Открыть Word</option>
+                            <option value="excel">📊 Открыть Excel</option>
+                            <option value="run_sort">🗂️ Сортировать текст</option>
+                            <option value="vscode">⌨️ Открыть в VS Code</option>
+                            <option value="download_copy">⬇️ Скачать копию на телефон</option>
+                            <option value="sync_edit">🔁 Редактировать с синхронизацией</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="file-select" class="form-label fw-semibold">2. Выберите файл</label>
+                        <select id="file-select" class="form-select" required disabled>
+                            <option value="">-- Сначала выберите команду --</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="execute-button" class="btn btn-primary btn-touch w-100" disabled>
+                        <i class="bi bi-play-circle"></i> Выполнить команду
+                    </button>
+                </form>
+            </div>
+
+            <!-- Лог событий -->
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="section-title mb-0">
+                        <i class="bi bi-activity"></i> События в реальном времени
+                    </h3>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="clearLog()">
+                        <i class="bi bi-trash"></i> Очистить
+                    </button>
+                </div>
+                <div id="log-entries" class="log-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка переключения темы -->
+    <button id="theme-toggle" class="theme-toggle btn btn-primary" onclick="toggleTheme()">
+        <i class="bi bi-moon" id="theme-icon"></i>
+    </button>
+
+    <script>
+        // Состояние аутентификации
+        let authToken = localStorage.getItem('authToken');
+        let socket = null;
+
+        // Управление темой
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                document.body.className = savedTheme + '-mode';
+            } else if (prefersDark) {
+                document.body.className = 'dark-mode';
+            }
+
+            updateThemeIcon();
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.contains('dark-mode');
+            const newTheme = isDark ? 'light' : 'dark';
+
+            document.body.className = newTheme + '-mode';
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            const isDark = document.body.classList.contains('dark-mode');
+            icon.className = isDark ? 'bi bi-sun' : 'bi bi-moon';
+        }
+
+        // Переключатель видимости пароля
+        function togglePasswordVisibility() {
+            const input = document.getElementById('password-input');
+            const icon = document.getElementById('password-toggle-icon');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        }
+
+        // Обновление текущего времени
+        function updateCurrentTime() {
+            const timeEl = document.getElementById('current-time');
+            if (timeEl) {
+                timeEl.textContent = new Date().toLocaleTimeString('ru-RU');
+            }
+        }
+
+        setInterval(updateCurrentTime, 1000);
+        updateCurrentTime();
+
+        // --- ФУНКЦИИ SOCKET.IO ---
+        function connectSocket() {
+            if (socket) {
+                socket.disconnect();
+            }
+
+            socket = io({
+                auth: {
+                    token: authToken
+                }
+            });
+
+            socket.on('connect', () => {
+                console.log('[SOCKET] Подключено к серверу');
+                updateStatus(true);
+                addLogEntry('Подключено к серверу', 'info');
+            });
+
+            socket.on('disconnect', () => {
+                console.log('[SOCKET] Отключено от сервера');
+                updateStatus(false);
+                addLogEntry('Отключено от сервера', 'error');
+            });
+
+            socket.on('connect_error', (error) => {
+                console.error('[SOCKET] Ошибка подключения:', error);
+                updateStatus(false);
+                addLogEntry('Ошибка подключения: ' + error.message, 'error');
+            });
+
+            socket.on('status', (data) => {
+                console.log('[SOCKET] Статус:', data);
+                addLogEntry('Сервер: ' + data.message, 'info');
+            });
+
+            socket.on('command', (data) => {
+                console.log('[SOCKET] Событие команды:', data);
+                const type = data.status === 'SUCCESS' ? 'success' : 'error';
+                addLogEntry(`Команда: ${data.command} для файла ${data.file} - ${data.status}`, type);
+            });
+        }
+
+        function updateStatus(connected) {
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+            const indicator = document.getElementById('status-indicator');
+
+            if (connected) {
+                dot.classList.add('connected');
+                text.textContent = 'Подключено';
+                indicator.style.backgroundColor = '#d4edda';
+            } else {
+                dot.classList.remove('connected');
+                text.textContent = 'Отключено';
+                indicator.style.backgroundColor = '#f8d7da';
+            }
+        }
+
+        function addLogEntry(message, type = 'info') {
+            const entriesDiv = document.getElementById('log-entries');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+
+            const time = document.createElement('div');
+            time.className = 'log-time';
+            time.textContent = new Date().toLocaleTimeString('ru-RU');
+
+            const text = document.createElement('div');
+            text.textContent = message;
+
+            entry.appendChild(time);
+            entry.appendChild(text);
+            entriesDiv.insertBefore(entry, entriesDiv.firstChild);
+
+            // Храним только последние 30 записей
+            while (entriesDiv.children.length > 30) {
+                entriesDiv.removeChild(entriesDiv.lastChild);
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('log-entries').innerHTML = '';
+        }
+
+        // DOM элементы
+        const commandForm = document.getElementById('commandForm');
+        const commandSelect = document.getElementById('command-select');
+        const fileSelect = document.getElementById('file-select');
+        const executeButton = document.getElementById('execute-button');
+        const messageDiv = document.getElementById('message');
+        const loginForm = document.getElementById('login-form');
+        const mainContent = document.getElementById('main-content');
+        const passwordInput = document.getElementById('password-input');
+        const loginMessage = document.getElementById('login-message');
+
+        let allFiles = [];
+
+        // --- ФУНКЦИИ АУТЕНТИФИКАЦИИ ---
+        function login() {
+            const password = passwordInput.value.trim();
+            if (!password) {
+                showLoginMessage('Пожалуйста, введите пароль', 'danger');
+                return;
+            }
+
+            // Создаём токен Basic Auth
+            authToken = btoa('user:' + password);
+            localStorage.setItem('authToken', authToken);
+
+            // Проверяем аутентификацию, получая файлы
+            fetchFiles().then(success => {
+                if (success) {
+                    loginForm.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    connectSocket();
+                } else {
+                    authToken = null;
+                    localStorage.removeItem('authToken');
+                    showLoginMessage('Неверный пароль', 'danger');
+                }
+            });
+        }
+
+        function logout() {
+            authToken = null;
+            localStorage.removeItem('authToken');
+            if (socket) {
+                socket.disconnect();
+                socket = null;
+            }
+            mainContent.style.display = 'none';
+            loginForm.style.display = 'flex';
+            passwordInput.value = '';
+            showLoginMessage('', '');
+        }
+
+        function getAuthHeaders() {
+            return authToken ? { 'Authorization': 'Basic ' + authToken } : {};
+        }
+
+        function showLoginMessage(text, type) {
+            if (!text) {
+                loginMessage.style.display = 'none';
+                return;
+            }
+            loginMessage.textContent = text;
+            loginMessage.className = `alert alert-${type}`;
+            loginMessage.style.display = 'block';
+        }
+
+        // --- ПЕРВИЧНАЯ ПРОВЕРКА АУТЕНТИФИКАЦИИ ---
+        if (authToken) {
+            fetchFiles().then(success => {
+                if (success) {
+                    loginForm.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    connectSocket();
+                } else {
+                    authToken = null;
+                    localStorage.removeItem('authToken');
+                    loginForm.style.display = 'flex';
+                }
+            });
+        }
+
+        // Карта расширений для фильтрации
+        const extensionMap = {
+            'run_script': ['.txt', '.py', '.bat', '.ps1'],
+            'word': ['.docx', '.doc', '.dotx'],
+            'excel': ['.xlsx', '.xls', '.csv'],
+            'run_sort': ['.txt'],
+            'vscode': ['*'],
+            'download_copy': ['*'],
+            'sync_edit': ['*']
+        };
+
+        // --- ЛОГИКА ФИЛЬТРАЦИИ ФАЙЛОВ ---
+        function filterFiles() {
+            const selectedCommand = commandSelect.value;
+            const requiredExtensions = extensionMap[selectedCommand] || [];
+
+            fileSelect.innerHTML = '<option value="">-- Выберите файл --</option>';
+            fileSelect.disabled = true;
+            executeButton.disabled = true;
+
+            if (!selectedCommand) {
+                executeButton.innerHTML = '<i class="bi bi-play-circle"></i> Выберите действие и файл';
+                return;
+            }
+
+            let filesToShow = [];
+
+            if (requiredExtensions.includes('*')) {
+                filesToShow = allFiles;
+            } else {
+                filesToShow = allFiles.filter(fileName => {
+                    const ext = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+                    return requiredExtensions.includes(ext);
+                });
+            }
+
+            filesToShow.forEach(file => {
+                const option = document.createElement('option');
+                option.value = file;
+                option.textContent = file;
+                fileSelect.appendChild(option);
+            });
+
+            fileSelect.disabled = (filesToShow.length === 0);
+
+            if (filesToShow.length > 0) {
+                fileSelect.value = '';
+                executeButton.disabled = false;
+            } else {
+                fileSelect.innerHTML = '<option value="">-- Файлы не найдены --</option>';
+            }
+
+            // Обновляем текст кнопки
+            if (selectedCommand === 'download_copy') {
+                executeButton.innerHTML = '<i class="bi bi-download"></i> Скачать копию';
+            } else if (selectedCommand === 'sync_edit') {
+                executeButton.innerHTML = '<i class="bi bi-info-circle"></i> Показать инструкции';
+            } else {
+                executeButton.innerHTML = '<i class="bi bi-play-circle"></i> Выполнить на ПК';
+            }
+        }
+
+        // --- ЛОГИКА ЗАГРУЗКИ ФАЙЛОВ ---
+        async function fetchFiles() {
+            try {
+                const response = await fetch('/files', {
+                    headers: getAuthHeaders()
+                });
+
+                if (response.status === 401) {
+                    return false;
+                }
+
+                const data = await response.json();
+
+                if (data.status === 'SUCCESS') {
+                    allFiles = data.files.sort();
+                    commandSelect.disabled = false;
+                    commandSelect.value = '';
+                    filterFiles();
+                    return true;
+                } else {
+                    showMessage('Ошибка сервера при получении списка файлов', 'danger');
+                    return false;
+                }
+            } catch (error) {
+                showMessage('Ошибка сети: не удалось подключиться к ПК', 'danger');
+                return false;
+            }
+        }
+
+        // --- ЛОГИКА ОТПРАВКИ ФОРМЫ ---
+        commandForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const command = commandSelect.value;
+            const file = fileSelect.value;
+
+            if (!command || !file) {
+                showMessage('Пожалуйста, выберите действие И файл', 'warning');
+                return;
+            }
+
+            let url;
+
+            if (command === 'download_copy') {
+                url = `/download/${encodeURIComponent(file)}`;
+                showMessage(`Скачиваю копию файла ${file}...`, 'success');
+                window.location.href = url;
+                return;
+
+            } else if (command === 'sync_edit') {
+                const instruction = `Для редактирования "${file}" с синхронизацией: откройте файловый менеджер на телефоне и найдите этот файл в папке Syncthing`;
+                showMessage(instruction, 'info');
+                return;
+
+            } else {
+                url = `/run/${command}/${encodeURIComponent(file)}`;
+                showMessage(`Отправляю команду: ${command} для файла ${file}...`, 'success');
+
+                fetch(url, { headers: getAuthHeaders() })
+                    .then(response => {
+                        if (response.status === 401) {
+                            logout();
+                        } else {
+                            window.location.href = url;
+                        }
+                    })
+                    .catch(err => {
+                        showMessage('Ошибка при отправке команды', 'danger');
+                    });
+            }
+        });
+
+        // Слушатели событий
+        commandSelect.addEventListener('change', filterFiles);
+        fileSelect.addEventListener('change', () => {
+            executeButton.disabled = !fileSelect.value;
+        });
+
+        // --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `alert alert-${type}`;
+            messageDiv.style.display = 'block';
+            setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+        }
+
+        // Проверяем параметры URL для сообщения об успехе
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('status') === 'success') {
+            const cmd = params.get('cmd');
+            showMessage(`Команда ${cmd} успешно отправлена!`, 'success');
+        }
+
+        // Инициализируем тему при загрузке
+        initTheme();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

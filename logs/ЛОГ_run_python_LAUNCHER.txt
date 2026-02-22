@@ -1,0 +1,2 @@
+﻿--- START LAUNCHER PYTHON (ФОНОВЫЙ РЕЖИМ) ---
+УСПЕХ: Запущен python_worker.py в фоновом режиме.

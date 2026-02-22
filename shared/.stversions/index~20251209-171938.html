@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Offloading Client</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        textarea { width: 95%; margin-top: 10px; }
+        input[type="text"] { width: 95%; padding: 8px; margin-bottom: 10px; }
+        button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Кроссплатформенный Worker Клиент (Телефон)</h2>
+    
+    <label for="applicationName">Приложение для запуска (excel, word, vscode, run_script):</label>
+    <input type="text" id="applicationName" value="excel" placeholder="Например: excel">
+
+    <label for="fileName">Имя файла для обработки:</label>
+    <input type="text" id="fileName" value="Test_Report.xlsx" placeholder="Например: Test_Report.xlsx">
+
+    <button onclick="sendTask()">Отправить Задачу Worker'у</button>
+    
+    <p>Статус соединения: <span id="status">Отключен</span></p>
+
+    <label for="output">Ответ Worker'а (JSON):</label>
+    <textarea id="output" rows="10" cols="50" placeholder="Результат Worker'а"></textarea>
+
+    <script>
+        // ! ВАЖНО: ЗАМЕНИТЕ ЭТОТ IP НА ВАШ Tailscale IP АДРЕС ПК !
+        const WORKER_IP = '100.107.232.95'; // <--- ВАШ IP Tailscale
+        const WS_URL = `ws://${WORKER_IP}:5000`;
+        let ws;
+
+        function connect() {
+            ws = new WebSocket(WS_URL);
+
+            ws.onopen = () => {
+                document.getElementById('status').textContent = 'Подключен к Worker Server';
+            };
+
+            ws.onmessage = (event) => {
+                const result = JSON.parse(event.data);
+                document.getElementById('output').value = JSON.stringify(result, null, 2);
+            };
+
+            ws.onclose = () => {
+                document.getElementById('status').textContent = 'Отключен. Попытка переподключения через 5 сек...';
+                setTimeout(connect, 5000);
+            };
+
+            ws.onerror = (error) => {
+                document.getElementById('status').textContent = 'Ошибка соединения!';
+                console.error('WebSocket Error:', error);
+            };
+        }
+
+        function sendTask() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                const application = document.getElementById('applicationName').value.trim();
+                const fileName = document.getElementById('fileName').value.trim();
+                
+                if (!application || !fileName) {
+                    alert('Пожалуйста, введите имя приложения и файла.');
+                    return;
+                }
+
+                const task = {
+                    application: application,
+                    fileName: fileName
+                };
+                
+                ws.send(JSON.stringify(task));
+                document.getElementById('output').value = `Отправка задачи: ${application} для файла ${fileName}...`;
+            } else {
+                alert('Нет соединения с Worker Server. Проверьте Tailscale и Docker.');
+            }
+        }
+
+        connect(); // Начинаем подключение при загрузке страницы
+    </script>
+</body>
+</html>

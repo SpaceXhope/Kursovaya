@@ -1,0 +1,35 @@
+# Dependencies
+node-api-worker/node_modules/
+node-api-worker/package-lock.json
+
+# Environment variables (contains password!)
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# Signal files (created during runtime)
+shared/*.signal

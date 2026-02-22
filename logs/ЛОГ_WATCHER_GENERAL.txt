@@ -1,0 +1,102 @@
+﻿[2025-12-09 17:01:33] [ACTION: Word Start] Файл: Протокол_1.docx
+[2025-12-09 17:02:22] [ACTION: Excel Start] Файл: Budget.xlsx
+[2025-12-09 17:02:46] [ACTION: VSCode Start] Файл: logs
+[2026-02-22 00:54:24] [START] Watcher запущен. SHARED_DIR=C:\Users\SpaceXhope\MyCrossPlatformSystem\shared
+[2026-02-22 00:54:24] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:54:24] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:54:24] [SIGNAL] Команда: VSCODE, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:54:24] [ACTION: VSCode Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:54:24] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:54:24] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:54:24] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:54:24] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:54:42] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:54:42] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:54:42] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:54:53] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:54:53] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:54:53] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:58:52] [START] Watcher запущен. SHARED_DIR=C:\Users\SpaceXhope\MyCrossPlatformSystem\shared
+[2026-02-22 00:58:52] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:58:52] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:58:52] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:58:52] [SIGNAL] Команда: RUN_SORT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 00:58:52] [ACTION: Run Sort] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 00:58:52] [ACTION: Run Sort] Завершено успешно
+[2026-02-22 00:58:52] [SIGNAL] Команда: VSCODE, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:58:52] [ACTION: VSCode Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:58:52] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 00:58:52] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:58:52] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:58:52] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 00:59:02] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:59:02] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 00:59:02] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 02:43:26] [START] Watcher запущен. SHARED_DIR=C:\Users\SpaceXhope\MyCrossPlatformSystem\shared
+[2026-02-22 02:45:52] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 02:45:52] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 02:45:52] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 02:46:00] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 02:46:00] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 02:46:00] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 02:46:11] [SIGNAL] Команда: VSCODE, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 02:46:11] [ACTION: VSCode Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 02:46:11] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 02:46:25] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 02:46:25] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 02:54:53] [START] Watcher запущен. SHARED_DIR=C:\Users\SpaceXhope\MyCrossPlatformSystem\shared
+[2026-02-22 02:57:15] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 02:57:15] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 02:57:15] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:00:00] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:00:00] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:00:00] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:00:05] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:00:05] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:00:05] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:04:06] [START] Watcher запущен. SHARED_DIR=C:\Users\SpaceXhope\MyCrossPlatformSystem\shared
+[2026-02-22 03:05:19] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:05:19] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:05:19] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:05:22] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:05:22] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:05:22] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:05:28] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:05:28] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:05:28] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:05:38] [SIGNAL] Команда: RUN_SORT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:05:38] [ACTION: Run Sort] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:05:38] [ACTION: Run Sort] Завершено успешно
+[2026-02-22 03:07:22] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:07:22] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:07:22] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:13:46] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:13:46] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:13:46] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:28:07] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:28:07] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:28:07] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:28:32] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 03:28:32] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 03:28:58] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:28:58] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:34:05] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:34:05] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:34:17] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:34:17] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:34:28] [SIGNAL] Команда: EXCEL, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:34:28] [ACTION: Excel Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:34:28] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Budget.xlsx
+[2026-02-22 03:34:41] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 03:34:41] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 03:37:26] [START] Watcher запущен. SHARED_DIR=C:\Users\SpaceXhope\MyCrossPlatformSystem\shared
+[2026-02-22 03:38:17] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:38:17] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_sort.txt
+[2026-02-22 03:38:42] [SIGNAL] Команда: RUN_SCRIPT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 03:38:42] [ACTION: Python Script] Запуск: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python_ULTRA_HEAVY_REPORT.txt
+[2026-02-22 03:38:55] [SIGNAL] Команда: RUN_SORT, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 03:38:55] [ACTION: Run Sort] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\run_python.txt
+[2026-02-22 03:38:55] [ACTION: Run Sort] Завершено успешно
+[2026-02-22 03:39:19] [SIGNAL] Команда: WORD, файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:39:19] [ACTION: Word Start] Файл: C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
+[2026-02-22 03:39:19] [ACTION] Open default app -> C:\Users\SpaceXhope\MyCrossPlatformSystem\shared\Протокол_1.docx
