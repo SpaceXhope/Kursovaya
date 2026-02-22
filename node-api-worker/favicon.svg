@@ -1,0 +1,7 @@
+<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+    <rect width="32" height="32" fill="#0d6efd" rx="4"/>
+    <g transform="translate(4, 4)">
+      <rect x="2" y="2" width="10" height="8" rx="1" fill="white"/>
+      <rect x="14" y="2" width="6" height="10" rx="1" fill="white"/>
+    </g>
+  </svg>

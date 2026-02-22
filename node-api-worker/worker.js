@@ -84,6 +84,55 @@ app.get('/', (req, res) => {
 });
 
 // -----------------------------------------------------
+// PWA: Отдача статических файлов
+// -----------------------------------------------------
+app.get('/manifest.json', (req, res) => {
+    const manifestPath = path.join(__dirname, 'manifest.json');
+    if (fs.existsSync(manifestPath)) {
+        res.sendFile(manifestPath);
+    } else {
+        res.status(404).json({ error: 'manifest.json не найден' });
+    }
+});
+
+app.get('/sw.js', (req, res) => {
+    const swPath = path.join(__dirname, 'sw.js');
+    if (fs.existsSync(swPath)) {
+        res.sendFile(swPath);
+    } else {
+        res.status(404).send('sw.js не найден');
+    }
+});
+
+// Отдача иконок
+app.get('/icon-192.png', (req, res) => {
+    const iconPath = path.join(__dirname, 'icon-192.png');
+    if (fs.existsSync(iconPath)) {
+        res.sendFile(iconPath);
+    } else {
+        res.status(404).send('icon-192.png не найден');
+    }
+});
+
+app.get('/icon-512.png', (req, res) => {
+    const iconPath = path.join(__dirname, 'icon-512.png');
+    if (fs.existsSync(iconPath)) {
+        res.sendFile(iconPath);
+    } else {
+        res.status(404).send('icon-512.png не найден');
+    }
+});
+
+app.get('/favicon.svg', (req, res) => {
+    const faviconPath = path.join(__dirname, 'favicon.svg');
+    if (fs.existsSync(faviconPath)) {
+        res.sendFile(faviconPath);
+    } else {
+        res.status(404).send('favicon.svg не найден');
+    }
+});
+
+// -----------------------------------------------------
 // 2. API: Получение списка файлов (/files)
 // -----------------------------------------------------
 app.get('/files', authMiddleware, (req, res) => {
